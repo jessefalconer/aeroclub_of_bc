@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>C-GACQ C172M Weight & Balance</title>
+    <link rel="stylesheet" href="wb.css">
+    <link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <h1>C-GACQ W&B</h1>
+
+    <div class="card">
+        <div class="row">
+            <label>Front 1</label>
+            <div class="inputGroup">
+                <input id="frontWeight1" type="number">
+                <span>lbs</span>
+                <button class="clearBtn" data-target="frontWeight1">×</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>Front 2</label>
+            <div class="inputGroup">
+                <input id="frontWeight2" type="number">
+                <span>lbs</span>
+                <button class="clearBtn" data-target="frontWeight2">×</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>Rear 1</label>
+            <div class="inputGroup">
+                <input id="rearWeight1" type="number">
+                <span>lbs</span>
+                <button class="clearBtn" data-target="rearWeight1">×</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>Rear 2</label>
+            <div class="inputGroup">
+                <input id="rearWeight2" type="number">
+                <span>lbs</span>
+                <button class="clearBtn" data-target="rearWeight2">×</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>Baggage</label>
+            <div class="inputGroup">
+                <input id="bagWeight" type="number" value="10.0">
+                <span>lbs</span>
+                <button class="clearBtn" data-target="bagWeight" data-value="10">10</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <label>Fuel</label>
+            <div class="inputGroup">
+                <input id="fuelGallons" type="number" value="38">
+                <span>gal</span>
+                <button class="clearBtn" data-target="fuelGallons" data-value="38">38</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="resultRow">
+            <span>Total Weight</span>
+            <span id="totalWeight">0</span>
+        </div>
+
+        <div class="resultRow">
+            <span>CG</span>
+            <span id="cg">0</span>
+        </div>
+
+        <div class="resultRow">
+            <span>Weight Remaining</span>
+            <span id="weightRemaining">0</span>
+        </div>
+    </div>
+
+    <script src="wb.js"></script>
+
+    <div class="card">
+        <canvas id="cgChart" width="320" height="220"></canvas>
+    </div>
+
+
+    <div class="card">
+        <div class="resultRow">
+            <span>Fuel Weight</span>
+            <span id="fuelWeight">0</span>
+        </div>
+
+        <div class="resultRow">
+            <span>Endurance @ 8.5GPH</span>
+            <span id="endurance">0</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="resultRow">
+            <code id="notes"></code>
+        </div>
+        <button id="copyNotes" type="button">Copy to Clipboard</button>
+    </div>
+
+    <div class="card">
+        <div class="resultRow"">
+            <code class="vars" id="vars-arms"></code>
+        </div>
+        <div class="resultRow"">
+            <code class="vars" id="vars-envelopes"></code>
+        </div>
+        <div class="resultRow"">
+                    <code class=" vars" id="vars-empty-weight"></code>
+        </div>
+        <div class="resultRow"">
+            <code class="vars" id="vars-max-gross"></code>
+        </div>
+        <div class="resultRow"">
+            <code class="vars" id="vars-fuel-burn"></code>
+        </div>
+        <div class="resultRow"">
+            <code class="vars">RUNUP_FUEL_ALLOWANCE = false</code>
+        </div>
+        <div class="resultRow"">
+            <code class="vars">ENDURANCE_VFR_30_MIN_DEDUCTION = false</code>
+        </div>
+    </div>
+</body>
+
+</html>
