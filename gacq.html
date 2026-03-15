@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Normal Operation Checklist</title>
+    <!-- <link rel="stylesheet" href="checklist.css"> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet"> -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: transparent;
+            font-size: 10pt;
+        }
+
+        * {
+            box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            font-family: "B612 Mono";
+            font-weight: 400;
+            font-style: normal;
+            font-variant-numeric: slashed-zero;
+        }
+
+        .page {
+            width: 14.8cm;
+            height: 21cm;
+            padding: 1cm;
+            margin: 1cm auto;
+            border: 1px #D3D3D3 solid;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .front {
+            padding: 1cm 0.75cm 1cm 1.25cm;
+        }
+
+        .back {
+            padding: 1cm 1.25cm 1cm 0.75cm;
+        }
+
+        .subpage {
+            /* padding: 1cm; */
+            /* border: 5px red solid; */
+            /* height: 21cm; */
+            /* outline: 2cm #FFEAEA solid; */
+        }
+
+        @page {
+            size: A5;
+            margin: 0;
+        }
+
+        /* @media print {
+            .page {
+                margin: 0;
+                border: initial;
+                border-radius: initial;
+                width: initial;
+                min-height: initial;
+                box-shadow: initial;
+                background: initial;
+                page-break-after: always;
+            }
+        } */
+
+        @media print {
+        .page {
+            margin: 0;
+            border: none;
+            border-radius: 0;
+            width: 14.8cm;
+            height: 21cm;
+            page-break-after: always;
+        }
+        }
+
+        .header {
+            padding-top: 0.5cm;
+            padding-bottom: 0.5cm;
+            color: rgba(70, 67, 134);
+            text-align: center;
+            background-color: rgba(255, 255, 255);
+            border: 0.1cm black solid;
+            border-radius: 0.1cm;
+        }
+
+        .checklist-left {
+            margin-top: 0.5cm;
+            margin-right: 0.25cm;
+            text-align: center;
+            color: black;
+            border: 0.1cm black solid;
+            border-radius: 0.1cm;
+        }
+
+        .checklist-right {
+            margin-top: 0.5cm;
+            margin-left: 0.25cm;
+            text-align: center;
+            color: black;
+            border: 0.1cm black solid;
+            border-radius: 0.1cm;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        h2 {
+            margin: 0;
+        }
+
+        h3 {
+            margin: 0;
+        }
+
+        h4 {
+            margin: 0;
+        }
+
+        h5 {
+            margin: 0;
+        }
+
+        h6 {
+            margin-top: 0.1cm;
+            margin-bottom: 0.1cm;
+        }
+
+        .column {
+            float: left;
+            width: 50%;
+
+            /* .memory-items {
+                background-color: rgb(254, 254, 133) !important;
+                h5:nth-child(even){
+                    background-color: rgb(254, 254, 133) !important;
+                }
+            } */
+        }
+
+        .column h5:nth-child(even) {
+        background-color: rgb(240, 240, 240);
+        }
+
+        .column .memory-items {
+            background-color: rgb(254, 254, 133) !important;
+        }
+
+        .column .memory-items h5:nth-child(even) {
+            background-color: rgb(254, 254, 133) !important;
+        }
+
+        /* Clear floats after the columns */
+        .row:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .background-color-ground,
+        .background-color-flying,
+        .background-color-performance,
+        .background-color-emergency,
+        .background-color-post-landing,
+        .background-color-preflight {
+            padding-top: 0.20cm;
+            padding-bottom: 0.20cm;
+            border-bottom: 0.05cm black solid;
+
+        }
+
+        .background-color-performance {
+            background-color: rgba(206, 166, 103)
+        }
+
+        .background-color-preflight {
+            background-color: rgb(19, 45, 65);
+            color: rgba(255, 255, 255);
+        }
+
+        .background-color-ground {
+            background-color: rgba(8, 122, 65);
+            color: rgba(255, 255, 255);
+        }
+
+        .background-color-flying {
+            background-color: rgba(187, 221, 241);
+        }
+
+        .background-color-post-landing {
+            background-color: rgba(66, 63, 125);
+            color: rgba(255, 255, 255);
+        }
+
+        .background-color-emergency {
+            background-color: rgb(239, 93, 67);
+        }
+
+        .emergency-red {
+            color: rgb(239, 93, 67);
+        }
+
+        .checklist-right h5,
+        .checklist-left h5 {
+            /* margin-top: 0.15cm;
+            margin-bottom: 0.15cm; */
+            padding-top: 0.08cm;
+            padding-bottom: 0.08cm;
+        }
+
+        .free-text {
+            text-align: left;
+            padding-top: 0;
+            border: none;
+
+            h4:first-child {
+                margin-top: 0;
+            }
+
+            h4 {
+                font-style: italic;
+                margin-top: 0.15cm;
+                margin-bottom: 0.15cm;
+                font-weight: bolder;
+            }
+        }
+
+        .magneto-callout {
+            position: relative;
+            top: -0.8cm;
+            left: -6.54cm;
+            margin-bottom: -55px;
+            border: 3px solid rgb(239, 93, 67);
+            border-radius: 4px;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+        .magneto-callout::after {
+            content: "\21E2";
+            position: absolute;
+            bottom: 8px;
+            left: 100%;
+            font-size: 36px;
+            color: rgb(239, 93, 67);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="page front">
+            <div class="subpage">
+                <div class="header" style="padding-bottom: 0; padding-top: 0.25cm;">
+                    <h4 style="margin-top:0; margin-bottom: 0.2cm;">Normal Operation Checklist for C-GACQ, Cessna 172M</h4>
+                    <h2 style="text-align: center; font-weight: bold; margin-bottom:0.25cm;">Aero Club of BC — Flying Wing</h2>
+                    <div class="row">
+                        <div class="column">
+                            <img src="/Users/jessefalconer/Code/random/ACBC_Logo.jpg" alt="Aero Club of BC Logo" width="60%" style="margin-left: 1.5cm; margin-bottom: -0.2cm; margin-top: -0.2cm;">
+                        </div>
+                        <div class="column">
+                            <img src="/Users/jessefalconer/Code/random/flying_wing_logo.png" alt="Flying Wing Logo" width="22%" style=" margin-right: 1cm;">
+                        </div>
+                    </div>
+                    <h5 style="text-align: right; margin-right: 0.1cm;">Last Revised 2026-03-01</h5>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <div class="checklist-left">
+                            <h4 class="background-color-performance">PERFORMANCE (MPH)</h4>
+                            <h5>V<sub>S0</sub>.........................49</h5>
+                            <h5>V<sub>S1</sub>.........................57</h5>
+                            <h5>V<sub>R</sub>..........................60</h5>
+                            <h5>V<sub>X</sub> (Sea Level)..............68</h5>
+                            <h5>V<sub>Y</sub> (Sea Level)..............90</h5>
+                            <h5>V<sub>FE</sub>........................100</h5>
+                            <h5>V<sub>NO</sub>........................145</h5>
+                            <h5>V<sub>NE</sub>........................182</h5>
+                            <h5>V<sub>A</sub> (2300lbs)...............112</h5>
+                            <h5>V<sub>A</sub> (2000lbs)...............102</h5>
+                            <h5>V<sub>A</sub> (1700lbs)................92</h5>
+                            <h5>BEST GLIDE (F/UP)...........80</h5>
+                            <h5>BEST GLIDE (F/DN)...........69</h5>
+                            <h5>APPROACH (F/UP)..........70-80</h5>
+                            <h5>APPROACH (F/DN)..........65-75</h5>
+                            <h5>MAX DEMON. X-WIND.......15 KTS</h5>
+                            <h5>STATIC RPM...........2300-2420</h5>
+                        </div>
+                        <div class="checklist-left">
+                            <h4 class="background-color-preflight">PRE-FLIGHT PREPARATION</h4>
+                            <h5>ARROWILL DOCS.........ON BOARD</h5>
+                            <h5>JOURNEY LOG..............CHECK</h5>
+                            <h5>W&B...................COMPLETE</h5>
+                            <h5>FLIGHT CIRCLE.........DISPATCH</h5>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="checklist-right">
+                            <h4 class="background-color-preflight">PRE-FLIGHT INSPECTION</h4>
+                            <h6 style="font-weight: 600;">Interior</h6>
+                            <h5>FIRE EXTINGUISHER........CHECK</h5>
+                            <h5>CONTROL LOCK............REMOVE</h5>
+                            <h5>TRIM.........CHECK/SET TAKEOFF</h5>
+                            <h5>AVIONICS MASTER............OFF</h5>
+                            <h5>MAGNETOS...................OFF</h5>
+                            <h5>MASTER SWITCH...............ON</h5>
+                            <h5>CIRCUIT BREAKERS......CHECK IN</h5>
+                            <h5>BEACON................CHECK ON</h5>
+                            <h5>FLAPS.........FULL (IN STAGES)</h5>
+                            <h5>FUEL GAUGES..............CHECK</h5>
+                            <h5>LIGHTS.......CHECK AS REQUIRED</h5>
+                            <h5>MASTER SWITCH..............OFF</h5>
+                            <h6 style="font-weight: 600;">Exterior</h6>
+                            <h5>PITOT TUBE COVER........REMOVE</h5>
+                            <h5>TOW BAR + CHOCKS........REMOVE</h5>
+                            <h5>STALL WARNING............CHECK</h5>
+                            <h5>BAGGAGE DOOR.............CHECK</h5>
+                            <h5>INSPECT PER POH.......COMPLETE</h5>
+                            <h5>PAX BRIEFING..........COMPLETE</h5>
+                        </div>
+                        <div class="checklist-right">
+                            <h4 class="background-color-ground" style="border-bottom: none; font-style: italic">PRE-START &#8594;</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page back">
+            <div class="subpage">
+                <div class="row">
+                    <div class="column">
+                        <div class="checklist-left" style="margin-top:0;">
+                            <h4 class="background-color-ground">PRE-START</h4>
+                            <h5>PRE-FLIGHT............COMPLETE</h5>
+                            <h5>TACH TIME...............RECORD</h5>
+                            <h5>HOBBS TIME..............RECORD</h5>
+                            <h5>LOOSE ARTICLES..........SECURE</h5>
+                            <h5>SEATBELTS...............SECURE</h5>
+                            <h5>CIRCUIT BREAKERS......CHECK IN</h5>
+                            <h5>AVIONICS MASTER............OFF</h5>
+                            <h5>CONTROLS........FREE & CORRECT</h5>
+                            <h5>FUEL SELECTOR........LEFT TANK</h5>
+                        </div>
+                        <div class="checklist-left">
+                            <h4 class="background-color-ground">START</h4>
+                            <h5>CARB HEAT.................COLD</h5>
+                            <h5>THROTTLE.............OPEN 1/8"</h5>
+                            <h5>MIXTURE..............FULL RICH</h5>
+                            <h5>BRAKES..............SET & TEST</h5>
+                            <h5>PRIME..............AS REQUIRED</h5>
+                            <h6>3 pumps if cold, none if warm</h6>
+                            <h5>MASTER SWITCH...............ON</h5>
+                            <h5>BEACON LIGHT..........CHECK ON</h5>
+                            <h5>PROPELLER AREA........."CLEAR"</h5>
+                            <h5>MAGNETOS.................START</h5>
+                            <h5>THROTTLE..............1000 RPM</h5>
+                            <h5>OIL PRESSURE.....GREEN (30SEC)</h5>
+                            <h5>ALTERNATOR SWITCH...........ON</h5>
+                            <h5>AMPS & VOLTS..........CHARGING</h5>
+                            <h5>AVIONICS MASTER.............ON</h5>
+                            <h5>START TIME..............RECORD</h5>
+                            <h5>GPS/NAV/COMM...............SET</h5>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="checklist-right" style="margin-top:0;">
+                            <h4 class="background-color-ground">PRE-TAXI</h4>
+                            <h5>MIXTURE.........GROUND LEAN 1"</h5>
+                            <h5>FLAPS.............UP & CONFIRM</h5>
+                            <h5>TRANSPONDER............STANDBY</h5>
+                            <h5>LIGHTS.............AS REQUIRED</h5>
+                            <h5>MAG CHECK........BOTH-L-R-BOTH</h5>
+                            <h5>FUEL................RIGHT TANK</h5>
+                            <h5>ATIS....................OBTAIN</h5>
+                            <h5>INSTRUMENTS..............CHECK</h5>
+                            <h5>TAXI CLEARANCE..........OBTAIN</h5>
+                            <h5>TRANSPONDER.........CHECK CODE</h5>
+                            <h5>CONTROLS.......WIND CORRECTION</h5>
+                            <h5>BRAKES....................TEST</h5>
+                            <h5>INSTRUMENTS......CHECK ON TAXI</h5>
+                        </div>
+                        <div class="checklist-right">
+                            <h4 class="background-color-ground">RUN-UP</h4>
+                            <h5>AIRCRAFT.............INTO WIND</h5>
+                            <h5>NOSE WHEEL............STRAIGHT</h5>
+                            <h5>BRAKES......................ON</h5>
+                            <h5>FUEL SELECTOR.............BOTH</h5>
+                            <h5>MIXTURE...................RICH</h5>
+                            <h5>ENGINE GAUGES............GREEN</h5>
+                            <h5>AMMETER...............CHARGING</h5>
+                            <h5>AREA.....................CLEAR</h5>
+                            <h5>THROTTLE..............1700 RPM</h5>
+                            <h5>OIL PRESS. + TEMP........GREEN</h5>
+                            <!-- <h5>OIL ..........GREEN</h5> -->
+                            <h5>CARB HEAT..................HOT</h5>
+                            <h6>Confirm RPM drop</h6>
+                            <h5>MIXTURE.......CONFIRM FUNCTION</h5>
+                            <h5>CARB HEAT.................COLD</h5>
+                            <h5>
+                                MAGNETOS.............CHECK L&R
+                                <!-- <h6 class="magneto-callout">RPM drop should not exceed 125 on either mag or 50 RPM differential between mags</h6> -->
+                            </h5>
+                            <h6>RPM: &lt;125 drop, &lt;50 differential</h6>
+                            <h5>CARB HEAT..................HOT</h5>
+                            <h5>THROTTLE IDLE............CHECK</h5>
+                            <h5>THROTTLE..............1000 RPM</h5>
+                            <h5>CARB HEAT.................COLD</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page front">
+            <div class="subpage">
+                <div class="row">
+                    <div class="column">
+                        <div class="checklist-left" style="margin-top:0;">
+                            <h4 class="background-color-ground">AUTO PILOT</h4>
+                            <h5>A/P MASTER........TEST (7 SEC)</h5>
+                            <h5>RDY LIGHT...................ON</h5>
+                            <h5>CONTROL L/R...............FREE</h5>
+                            <h5>SET HI BUG..............TO TOP</h5>
+                            <h5>ON/OFF............ENGAGE (STB)</h5>
+                            <h5>CONTROL L/R...CONFIRM OVERRIDE</h5>
+                            <h6>Do not operate if override fails</h6>
+                            <h5>HDG MODE................ENGAGE</h5>
+                            <h5>MOVE HI BUG L&R..CONFIRM MOVES</h5>
+                            <h5>DISCONNECT.........RELEASE A/P</h5>
+                        </div>
+                        <div class="checklist-left">
+                            <h4 class="background-color-ground">PRE-TAKEOFF</h4>
+                            <h5>RUN-UP CHECK..........COMPLETE</h5>
+                            <h5>PRIMER.............IN & LOCKED</h5>
+                            <h5>MASTER SWITCHES.............ON</h5>
+                            <h5>MAGNETOS..................BOTH</h5>
+                            <h5>CIRCUIT BREAKERS............IN</h5>
+                            <h5>CARB HEAT.................COLD</h5>
+                            <h5>MIXTURE............AS REQUIRED</h5>
+                            <h5>ENGINE GAUGES...........NORMAL</h5>
+                            <h5>FUEL SELECTOR.............BOTH</h5>
+                            <h5>TRIM/FLAPS.........CHECK & SET</h5>
+                            <h5>INSTRUMENTS........CHECK & SET</h5>
+                            <h5>DOORS/WINDOWS...........SECURE</h5>
+                            <h5>SEAT BELTS..............SECURE</h5>
+                            <h5>CONTROLS..................FREE</h5>
+                            <h5>WINDSOCK.....CONFIRM DIRECTION</h5>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="checklist-right" style="margin-top:0;">
+                            <h4 class="background-color-ground">CREW BRIEFING</h4>
+                            <h5>DEP. PROCEDURE.........DISCUSS</h5>
+                            <h5>T/O CONSIDERATIONS.....DISCUSS</h5>
+                        </div>
+                        <div class="checklist-right free-text">
+                            <hr>
+                            <h4>IN THE EVENT OF AN ENGINE MALFUCTION PRIOR TO LIFT-OFF, ABORT TAKEOFF:</h4>
+                            <h4>&nbsp;- THROTTLE IDLE</h4>
+                            <h4>&nbsp;- RETRACT FLAPS</h4>
+                            <h4>&nbsp;- APPLY BRAKES</h4>
+                            <br>
+                            <h4>GO/NO-GO DECISION POINT &nbsp;&nbsp; IS ___________________</h4>
+                            <br>
+                            <h4>IN THE EVENT OF AN ENGINE FAILURE AFTER LIFT-OFF:</h4>
+                            <h4>&nbsp;- NOSE DOWN, BEST GLIDE</h4>
+                            <h4>&nbsp;- SPEED 80 MPH</h4>
+                            <h4>&nbsp;- SEAT BELTS TIGHT</h4>
+                            <h4>&nbsp;- BELOW 300' LAND &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; STRAIGHT AHEAD</h4>
+                            <h4>&nbsp;- BELOW 800' MINOR TURNS</h4>
+                            <h4>&nbsp;- ABOVE 800' ALTERNATE &nbsp;&nbsp; &nbsp;&nbsp; RUNWAY IF PRACTICABLE</h4>
+                            <hr>
+                        </div>
+                        <div class="checklist-right">
+                            <h4 class="background-color-ground">HOLD SHORT LINE</h4>
+                            <h5>DEPARTURE TIME..........RECORD</h5>
+                            <h5>BINGO TIME..............RECORD</h5>
+                            <h5>RADIO......................SET</h5>
+                            <h5>DEPARTURE CLEARANCE.....OBTAIN</h5>
+                        </div>
+                        <div class="checklist-right">
+                            <h4 class="background-color-flying" style="border-bottom: none; font-style: italic">AFTER TAKEOFF CLEARANCE &#8594;</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page back">
+            <div class="subpage">
+                <div class="row">
+                    <div class="column">
+                        <div class="checklist-left" style="margin-top:0;">
+                            <h4 class="background-color-flying">AFTER TAKEOFF CLEARANCE</h4>
+                            <h5>LANDING LIGHT...............ON</h5>
+                            <h5>TRANSPONDER............SET ALT</h5>
+                            <h5>THROTTLE..............SET FULL</h5>
+                            <h5>ENGINE GAUGES............GREEN</h5>
+                            <h5>AIRSPEED.................ALIVE</h5>
+                            <h5>ROTATE..................60 MPH</h5>
+                            <h5>CLIMB SPEED..........75-90 MPH</h5>
+                            <h6>Above 500' AGL:</h6>
+                            <h5>FLAPS........RETRACT IN STAGES</h5>
+                        </div>
+                        <div class="checklist-left">
+                            <h4 class="background-color-flying">ENROUTE CLIMB</h4>
+                            <h5>AIRSPEED.............80-90 MPH</h5>
+                            <h5>THROTTLE..................FULL</h5>
+                            <h5>MIXTURE...................RICH</h5>
+                            <h6>Above 3000' LEAN for max RPM</h6>
+                        </div>
+                        <div class="checklist-left">
+                            <h4 class="background-color-flying">CRUISE</h4>
+                            <h5>POWER.................2350 RPM</h5>
+                            <h6>No more than 75% BHP is recommended</h6>
+                            <h5>MIXTURE.......LEAN AS REQUIRED</h5>
+                            <h5>TRIM....................ADJUST</h5>
+                            <h5>HEADING INDICATOR..........SET</h5>
+                            <h5>ENGINE GAUGES...........NORMAL</h5>
+                            <h5>MAP.....................ORIENT</h5>
+                            <h5>RADIO............SET FREQUENCY</h5>
+                        </div>
+                        <div class="checklist-left">
+                            <h4 class="background-color-flying">DESCENT</h4>
+                            <h5>MIXTURE.................ADJUST</h5>
+                            <h5>POWER...............AS DESIRED</h5>
+                            <h5>CARB HEAT..........AS REQUIRED</h5>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="checklist-right" style="margin-top:0;">
+                            <h4 class="background-color-flying">PRE-LANDING</h4>
+                            <h5>ATIS....................OBTAIN</h5>
+                            <h5>RADIO............SET FREQUENCY</h5>
+                            <h5>LANDING CLEARANCE......REQUEST</h5>
+                            <h5>CREW...................BRIEFED</h5>
+                            <h5>PRIMER.............IN & LOCKED</h5>
+                            <h5>MASTERS/MAGS...........ON/BOTH</h5>
+                            <h5>CIRCUIT BREAKERS............IN</h5>
+                            <h5>CARB HEAT..................HOT</h5>
+                            <h5>MIXTURE...................RICH</h5>
+                            <h5>ENGINE GAUGES............GREEN</h5>
+                            <h5>FUEL SELECTOR.............BOTH</h5>
+                            <h5>BRAKES...................CHECK</h5>
+                            <h5>LIGHTS.............AS REQUIRED</h5>
+                            <h5>LOOSE ARTICLES..........SECURE</h5>
+                            <h5>SEAT BELTS..............SECURE</h5>
+                            <h5>DOORS/WINDOWS...........SECURE</h5>
+                        </div>
+                        <div class="checklist-right">
+                            <h4 class="background-color-flying">LANDING</h4>
+                            <h5>AIRSPEED......70-80 MPH (F/UP)</h5>
+                            <h5>FLAPS..............AS REQUIRED</h5>
+                            <h5>AIRSPEED......65-75 MPH (F/DN)</h5>
+                            <h5>LANDING CLEARANCE.......OBTAIN</h5>
+                            <h5>TOUCHDOWN..........MAINS FIRST</h5>
+                            <h5>LANDING ROLL........LOWER NOSE</h5>
+                            <h5>BRAKING.......MINIMUM REQUIRED</h5>
+                        </div>
+                        <div class="checklist-right">
+                            <h4 class="background-color-post-landing" style="border-bottom: none; font-style: italic">POST-LANDING &#8594;</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page front">
+            <div class="subpage">
+                <div class="row">
+                    <div class="column">
+                        <div class="checklist-left" style="margin-top:0;">
+                            <h4 class="background-color-post-landing">POST-LANDING</h4>
+                            <h5>ARRIVAL TIME............RECORD</h5>
+                            <h5>RADIO............SET FREQUENCY</h5>
+                            <h5>CONTROLS.......WIND CORRECTION</h5>
+                            <h5>COLD.................CARB HEAT</h5>
+                            <h5>MIXTURE ........GROUND LEAN 1"</h5>
+                            <h5>FLAPS.......................UP</h5>
+                            <h5>TRANSPONDER............STANDBY</h5>
+                            <h5>LIGHTS.............AS REQUIRED</h5>
+                            <h5>TAXI CLEARANCE..........OBTAIN</h5>
+                            <h5>FLIGHT PLAN..............CLOSE</h5>
+                        </div>
+                        <div class="checklist-left">
+                            <h4 class="background-color-post-landing">SHUT DOWN</h4>
+                            <h5>THROTTLE..............1000 RPM</h5>
+                            <h5>ELT............CHECK VHF 121.5</h5>
+                            <h5>ELECTRICS..OFF (EXCEPT BEACON)</h5>
+                            <h5>AVIONICS MASTER............OFF</h5>
+                            <h5>LIVE MAGNETO.............CHECK</h5>
+                            <h5>MIXTURE...........IDLE CUT-OFF</h5>
+                            <h5>MAGNETOS...................OFF</h5>
+                            <h5>MASTER SWITCHES............OFF</h5>
+                            <h5>FUEL SELECTOR....LEFT OR RIGHT</h5>
+                            <h5>KEYS....................REMOVE</h5>
+                            <h5>TACH TIME...............RECORD</h5>
+                            <h5>HOBBS TIME..............RECORD</h5>
+                            <h6>If power taxiing back to hangar after fuel-up, record Hobbs after last shutdown</h6>
+                            <h5>CONTROL LOCK...........INSTALL</h5>
+                            <h5>FLIGHT CIRCLE.........CHECK IN</h5>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="checklist-right" style="margin-top:0;">
+                            <h4 class="background-color-post-landing">HANGAR</h4>
+                            <h5>CHOCKS.................INSTALL</h5>
+                            <h5>PITOT TUBE COVER.......INSTALL</h5>
+                            <h5>BATTERY TENDER.........INSTALL</h5>
+                            <h5>FOOTWELL HEATER........INSTALL</h5>
+                            <h6>Do not pinch cord</h6>
+                            <h5>AIRCRAFT.................CLEAN</h5>
+                            <h6>Remove any personal belongings, refuse, clean windscreen + leading edges</h6>
+                            <h5>HANGAR DOORS.............CLOSE</h5>
+                            <h5>KEYS.........RETURN TO LOCKBOX</h5>
+                        </div>
+                        <div class="checklist-right">
+                            <h4 class="background-color-emergency" style="border-bottom: none; font-style: italic">EMERGENCIES - FIRE &#8594;</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page back">
+            <div class="subpage">
+                <div class="row">
+                        <div class="free-text emergency-red">
+                            <h4 style="text-align: center;">NON-FIRE EMERGENCIES:</h4>
+                            <h4 style="text-align: center;">CONSULT EMERGENCY PROCEDURES CHECKLIST</h4>
+                        </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <div class="checklist-left" style="margin-top:0;">
+                            <h3 class="background-color-emergency">FIRE - ON START</h3>
+                            <div class="memory-items">
+                                <h5>1. CRANKING............CONTINUE</h5>
+                                <h6>IF ENGINE STARTS:</h6>
+                                <h5>2. POWER...1700 RPM (2 MINUTES)</h5>
+                                <h5>3. ENGINE..SHUTDOWN AND INSPECT</h5>
+                                <h6>IF ENGINE FAILS TO START:</h6>
+                                <h5>4. THROTTLE...........FULL OPEN</h5>
+                                <h5>5. MIXTURE.........IDLE CUT-OFF</h5>
+                            </div>
+                            <h5>6. CRANKING............CONTINUE</h5>
+                            <h5>7. FIRE EXTINGUISHER.....OBTAIN</h5>
+                            <h5>8. MASTER SWITCH............OFF</h5>
+                            <h5>9. IGNITION SWITCH..........OFF</h5>
+                            <h5>10. FUEL SELECTOR VALVE.....OFF</h5>
+                            <h5>11. FIRE.............EXTINGUISH</h5>
+                            <h5>12. FIRE DAMAGE.........INSPECT</h5>
+                        </div>
+                        <div class="checklist-left">
+                            <h3 class="background-color-emergency">FIRE - IN FLIGHT</h3>
+                            <div class="memory-items">
+                                <h5>1. MIXTURE.........IDLE CUT-OFF</h5>
+                                <h5>2. FUEL SELECTOR VALVE......OFF</h5>
+                                <h5>3. MASTER SWITCH............OFF</h5>
+                            </div>
+                            <h5>4. CABIN HEAT & AIR.........OFF</h5>
+                            <h6> (EXCEPT OVERHEAD VENTS)</h6>
+                            <h5>5. AIRSPEED.............120 IAS</h5>
+                            <h6> (OR MORE IF NEEDED TO EXTINGUISH)</h6>
+                            <h5>6. FORCED LANDING.......EXECUTE</h5>
+                            <div class="memory-items">
+                                <h6> DO NOT ATTEMPT TO RESTART ENGINE</h6>
+                            </div>
+                        </div>
+                        <div class="checklist-left">
+                            <h3 class="background-color-emergency">FIRE - WING</h3>
+                            <div class="memory-items">
+                                <h5>1. NAV LIGHT SWITCH.........OFF</h5>
+                                <h5>2. PITOT HEAT SWITCH........OFF</h5>
+                                <h5>3. SIDE SLIP...KEEP FLAMES AWAY FROM FUEL TANK AND CABIN</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="checklist-right" style="margin-top:0;">
+                            <h3 class="background-color-emergency">FIRE - ELECTRICAL</h3>
+                            <div class="memory-items">
+                                <h5>1. MASTER SWITCH............OFF</h5>
+                                <h5>2. ALL ELECTRICAL SWITCHES..OFF</h5>
+                                <h5>3. AVIONICS POWER SWITCH....OFF</h5>
+                                <h5>4. VENTS/CABIN AIR/HEAT...CLOSE</h5>
+                                <h5>5. FIRE EXTINGUISHER...ACTIVATE</h5>
+                            </div>
+                            <h6> IF FIRE IS OUT AND ELECTRICAL POWER IS NECESSARY FOR CONTINUANCE OF FLIGHT</h6>
+                            <h5>6. MASTER SWITCH.............ON</h5>
+                            <h5>7. CIRCUIT BREAKERS.......CHECK</h5>
+                            <h6>CHECK FOR FAULTY CIRCUIT, DO NOT RESET</h6>
+                            <h5>8. RADIO SWITCHES...........OFF</h5>
+                            <h5>9. AVIONICS POWER SWITCH.....ON</h5>
+                            <h5>10. RADIO/ELECTRICAL&nbsp;&nbsp;SWITCHES: </h5>
+                            <h6> • ON ONE AT A TIME WITH DELAY AFTER EACH UNTIL SHORT CIRCUIT IS LOCALIZED</h6>
+                            <h5>11. VENTS /&nbsp;&nbsp;CABIN AIR /&nbsp;&nbsp;HEAT:  </h5>
+                            <h6> • OPEN WHEN CERTAIN FIRE IS OUT</h6>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="checklist-right">
+                            <h3 class="background-color-emergency">FIRE - CABIN</h3>
+                            <div class="memory-items">
+                                <h5>1. MASTER SWITCH............OFF</h5>
+                                <h5>2. VENTS/CABIN AIR/HEAT...CLOSE</h5>
+                                <h5>3. FIRE EXTINGUISHER...ACTIVATE</h5>
+                            </div>
+                            <h5>4. CABIN..............VENTILATE</h5>
+                            <h5>5. LAND AS SOON&nbsp; AS  POSSIBLE &nbsp;&nbsp; TO INSPECT FOR DAMAGE&nbsp;&nbsp;&nbsp;&nbsp;</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
